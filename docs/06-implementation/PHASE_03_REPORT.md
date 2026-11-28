@@ -95,3 +95,37 @@ Ledger final 0003: d538f8ef5225fdbe25616fc7458cb1b6abcd32e825a55a5c8e00c691869a6
 Matriks baru mencakup 6 halaman workspace pada light/dark × 320/768/1440, plus dialog create collection dan focus return; seluruh scan axe yang dijalankan tidak menemukan violation. Enam screenshot settings disimpan di evidence/phase-03; light 320 dan dark 1440 diperiksa visual. Tidak ada overflow pada matriks. Seluruh 66 backend dan 26 E2E final lulus; tidak ada tes dalam suite final yang di-skip. Tes fitur fase berikutnya berstatus belum relevan, bukan lulus.
 
 Repo tujuan diperiksa kosong sebelum Git lokal diinisialisasi pada branch main. Commit awal mencakup fondasi proyek dan Phase 00–03 karena belum ada riwayat Git lokal sebelumnya. .env.local, node_modules, .next, coverage, evidence dan test-results dikecualikan. Persetujuan push hanya berlaku untuk pekerjaan ini; hasil push dilaporkan di chat setelah diverifikasi.
+
+## UI follow-up, 2026-11-28
+
+Pemilik meminta favicon DocsHub, penggantian kontrol browser dengan shadcn/Radix, jarak Browse terhadap informasi workspace, dan pemasangan antislop-ai. Ini perbaikan UI Phase 03, tanpa migrasi/API/ACL baru atau implementasi Phase 04. Pekerjaan commit/push awal telah selesai sebelumnya pada 5137ccd; follow-up ini belum mendapat persetujuan commit/push baru.
+
+Ditambahkan src/app/icon.svg yang mengikuti ikon buku biru di header; komponen Select dan Checkbox bersama berbasis Radix; pemakaian Button bersama untuk Browse/pagination/workspace switcher; kelompok instruksi dengan gap 16px pada Portal/Studio; serta area sentuh checkbox 44x44px. Name/value pada form tetap dikirim lewat integrasi Radix dengan FormData. Role global memakai state terkontrol onCheckedChange. Native text input tetap di dalam komponen Input sesuai pola shadcn.
+
+Pin tambahan: @radix-ui/react-select 2.4.1 dan @radix-ui/react-checkbox 1.4.1, tanpa forced peer resolution. antislop-ai 3.2.33 dipasang melalui installer resmi interaktif, scope proyek, agen Codex, core dan lima skill tambahan. Pointer root AGENTS.md serta DESIGN.md mengarahkan pekerjaan ke skill lokal dan desain yang sudah disetujui. Tidak ada dependency aplikasi pada antislop atau panggilan provider AI. Tidak ada preferensi mode global yang ditulis.
+
+Pemilik memilih audit bagian lama lalu during untuk pekerjaan berikutnya dalam percakapan ini. Audit ada di anti-slop/audit-001-2026-11-28.md; temuan tambahan di luar favicon/kontrol/spacing menunggu pemilihan pemilik. Detail gate follow-up ada di anti-slop/followup-001-2026-11-28.md. Root AGENTS.md mempertahankan routing ke aturan fase dan persetujuan commit/push.
+
+Bukti di evidence/phase-03/ui-followup: build-final.log dan lint-final.log exit0; backend.log exit0 dengan 66 tes PostgreSQL nyata dan coverage tidak berubah; npm-audit.json 0 vulnerabilities; npm-tree.json tree valid; contrast.json mencatat perhitungan sepuluh pasangan warna baru pada kedua tema. E2E pertama 26/27 lulus; satu assertion menekan End sebelum fokus pilihan Radix selesai dipindah. Tes diperbaiki dengan menunggu fokus Workspace lalu Restricted secara eksplisit. Suite final dijalankan ulang dan hasil akhirnya dicatat di laporan follow-up.
+
+Hasil akhir follow-up: full E2E 27/27 lulus dalam satu run. Aplikasi localhost sudah diperbarui dan healthy; /icon.svg, /api/health dan /api/ready mengembalikan 200. Enam workspace tetap ada, dua akun instalasi dan tujuh membership pada pemeriksaan akhir, tanpa database uji tersisa. Membership merupakan data yang dapat dikelola operator; follow-up UI ini tidak memprovision ulang atau mengubah assignment. Tidak ada perubahan migrasi, commit atau push baru.
+
+## Background follow-up, 2026-11-28
+
+Pemilik meminta latar sedikit lebih gelap agar tidak menyatu dengan komponen. Token canvas light menjadi #EEF2F6 dan dark #0B1120; surface putih/#1E293B tetap. Login memakai token canvas yang sama. Subtle text light menjadi #5B6B80 agar kontras pada canvas baru tetap 4.837:1 (nilai lama akan turun ke 4.230:1). Semua tujuh pasangan teks/tautan utama yang dihitung melewati 4.5:1. Ini perubahan CSS saja, tanpa dependency, migrasi, API atau perilaku baru. DESIGN.md dan DESIGN_SYSTEM.md mencatat arahan pemilik. Bukti dan gate terpisah ada di anti-slop/followup-002-2026-11-28.md dan evidence/phase-03/background-followup/.
+
+Validasi background: lint/build exit0; 13/13 E2E tema/shell/aksesibilitas/responsif lulus terhadap fixture PostgreSQL terisolasi; tampilan Studio light/dark 1440 diperiksa visual. Suite backend tidak diulang untuk perubahan warna saja. Aplikasi lokal diperbarui dan healthy; login/health/ready 200. Tidak ada migrasi, commit atau push baru.
+
+## Perbaikan audit 4-7, 2026-11-28
+
+Pemilik secara eksplisit memilih keempat temuan audit UI yang tersisa, kemudian meminta proses Git dihentikan. Tidak ada staging, commit atau push baru; setelah instruksi berhenti, tidak ada operasi Git lanjutan. Perbaikan UI tetap berjalan sesuai permintaan.
+
+Perubahan: label Coming soon terlihat pada menu fitur mendatang, dengan baris terpisah agar tidak terpotong di tablet; placeholder global duplikat untuk fitur kontekstual workspace dihapus; dialog akun menyimpan referensi tombol pembuka dan mengembalikan fokus lewat onCloseAutoFocus; judul/copy Portal, Studio dan Admin menjadi spesifik terhadap tugas; indeks workspace mempunyai judul statis berbeda; keempat section workspace memakai generateMetadata dan helper server-only yang memeriksa sesi serta layanan getWorkspace yang sudah berotorisasi. Members/Settings memerlukan can_manage sebelum nama workspace muncul dalam title. Tidak ada cache lintas pengguna, migrasi, dependency atau API bisnis baru.
+
+E2E ditambah untuk fokus setelah Escape/Cancel/X/save/Done, serta judul section yang diizinkan, respons anonim tanpa nama privat, non-member, section manajemen terlarang dan pencabutan membership. Geometri sidebar/drawer memastikan label dan marker tidak berimpitan atau terpotong. Bukti dan gate ada di anti-slop/followup-003-2026-11-28.md dan evidence/phase-03/audit-followup/.
+
+Hasil akhir audit: lint/build exit0; full E2E final 29/29 lulus (2.2 menit), diikuti 1/1 walkthrough terarah yang menekan Manage workspaces dari overview dan memeriksa privasi judul. Tidak ada perubahan aplikasi di antara dua run tersebut. Tablet Studio light 768 diperiksa visual; label Coming soon berada pada baris tersendiri dan tidak terpotong. Aplikasi lokal diperbarui, app/database healthy, login/health/ready 200. Seluruh temuan audit 1-7 telah ditutup dalam cakupan masing-masing follow-up. Git tetap dihentikan; tidak ada commit/push baru.
+
+## Checkpoint sebelum preset shadcn, 2026-11-28
+
+Pemilik kemudian meminta penerapan preset b6tOz2I0x berbasis Radix/Next, lalu secara eksplisit meminta "lu push commit dulu dah sebelum perubahan". Instruksi ini membuka kembali Git hanya untuk checkpoint hasil UI yang sudah selesai: favicon, Select/Checkbox Radix, antislop lokal, perbaikan background dan audit 4-7 beserta pengujian/dokumentasi. Pada saat checkpoint disiapkan, preset belum diterapkan; components.json masih new-york dan package.json belum berisi dependency shadcn. Pemeriksaan CLI hanya meminta bantuan init dan menggunakan cache npm yang diabaikan. Persetujuan checkpoint ini tidak mencakup push perubahan preset berikutnya.

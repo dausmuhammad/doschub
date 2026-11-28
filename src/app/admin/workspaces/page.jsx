@@ -4,6 +4,7 @@ import { listWorkspaces } from '@/modules/workspace/service/workspaces';
 import { PageHeader } from '@/components/layout/page-header';
 import { WorkspaceList } from '@/components/workspace/workspace-list';
 export const dynamic = 'force-dynamic';
+export const metadata = { title:'Workspaces · Administration · DocsHub' };
 export default async function WorkspacesPage({searchParams}) {
   const context = await requirePage('workspaces.manage');
   const result = await listWorkspaces(getPool(),context.session.token_hash,{...await searchParams,administration:'true'});

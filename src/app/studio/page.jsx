@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { PenLine } from 'lucide-react';
 import { PageHeader } from '@/components/layout/page-header';
@@ -6,7 +7,18 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { Callout } from '@/components/ui/callout';
 import { Badge } from '@/components/ui/badge';
 
-export const metadata = { title: 'Studio · DocsHub' };
+export const metadata = { title: 'Choose a workspace · Studio · DocsHub' };
 export default function StudioPage() {
-  return <><div className="breadcrumb">Docs Studio<span aria-hidden="true">/</span>Overview</div><PageHeader eyebrow="DOCS STUDIO" title="Room to shape your knowledge." description="A focused place to create clarity, one document at a time." /><Callout title="Choose your workspace">Open Workspaces to manage your teams and collections.</Callout><Link className="ui-button ui-button-secondary" href="/studio/workspaces">Browse workspaces</Link><Card className="workspace-card"><CardHeader><CardTitle>Your workspace</CardTitle><Badge>Not selected</Badge></CardHeader><CardContent><EmptyState icon={PenLine} title="Make space for the next idea" description="Choose a workspace to manage collections and members. Document editing and review arrive in later phases." /></CardContent></Card></>;
+  return <>
+    <div className="breadcrumb">Docs Studio<span aria-hidden="true">/</span>Overview</div>
+    <PageHeader eyebrow="DOCS STUDIO" title="Choose a workspace" description="Select a team to manage its collections, members, and workspace settings." />
+    <section className="workspace-prompt" aria-label="Workspace selection">
+      <Callout title="Workspace access">Your membership and collection visibility determine which workspaces appear in the list.</Callout>
+      <Button variant="secondary" asChild><Link href="/studio/workspaces">Browse workspaces</Link></Button>
+    </section>
+    <Card className="workspace-card">
+      <CardHeader><CardTitle>Workspace tools</CardTitle><Badge>Select a workspace</Badge></CardHeader>
+      <CardContent><EmptyState icon={PenLine} title="Select a team to continue" description="Open a workspace to manage collections and membership. Document authoring is coming soon." /></CardContent>
+    </Card>
+  </>;
 }

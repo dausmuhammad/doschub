@@ -4,6 +4,8 @@ import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select';
 import { Callout } from '@/components/ui/callout';
 import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { requestApi } from '@/components/identity/client-api';
@@ -31,8 +33,8 @@ export function ActionDialog({ title, description = 'Changes take effect immedia
     <DialogContent><DialogTitle className="ui-card-title">{title}</DialogTitle><DialogDescription className="identity-help">{description}</DialogDescription>
       <form className="identity-form workspace-action-form" onSubmit={submit}>
         {error ? <Callout tone="error" title="Change was not saved">{error}</Callout> : null}
-        {fields.map(field=>field.type==='checks' ? <fieldset key={field.key}><legend>{field.label}</legend>{field.options.map(option=><label className="role-option" key={option.value}><input type="checkbox" name={field.key} value={option.value} defaultChecked={field.value?.includes(option.value)} />{option.label}</label>)}</fieldset> :
-          <div key={field.key}><Label htmlFor={`workspace-${field.key}`}>{field.label}</Label>{field.options ? <select className="ui-input" id={`workspace-${field.key}`} name={field.key} defaultValue={field.value || ''} required={!field.optional}>{field.options.map(option=><option key={option.value} value={option.value}>{option.label}</option>)}</select> : <Input id={`workspace-${field.key}`} name={field.key} type={field.type || 'text'} defaultValue={field.value || ''} required={!field.optional} maxLength={field.maxLength || 150} />}</div>)}
+        {fields.map(field=>field.type==='checks' ? <fieldset key={field.key}><legend>{field.label}</legend>{field.options.map(option=><div className="role-option" key={option.value}><Checkbox id={`workspace-${field.key}-${option.value}`} name={field.key} value={option.value} defaultChecked={field.value?.includes(option.value) || false} disabled={busy} /><Label htmlFor={`workspace-${field.key}-${option.value}`}>{option.label}</Label></div>)}</fieldset> :
+          <div key={field.key}><Label htmlFor={`workspace-${field.key}`}>{field.label}</Label>{field.options ? <Select name={field.key} defaultValue={field.value || field.options[0]?.value} required={!field.optional} disabled={busy}><SelectTrigger id={`workspace-${field.key}`}><SelectValue placeholder="Choose an option" /></SelectTrigger><SelectContent>{field.options.map(option=><SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}</SelectContent></Select> : <Input id={`workspace-${field.key}`} name={field.key} type={field.type || 'text'} defaultValue={field.value || ''} required={!field.optional} maxLength={field.maxLength || 150} disabled={busy} />}</div>)}
         <div className="account-actions"><Button type="submit" disabled={busy}>{busy ? 'Saving…' : 'Confirm'}</Button><Button variant="ghost" disabled={busy} onClick={()=>setOpen(false)}>Cancel</Button></div>
       </form>
     </DialogContent>

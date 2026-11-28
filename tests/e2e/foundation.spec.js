@@ -4,7 +4,7 @@ test('renders the foundation at supported smoke-test widths', async ({ page }) =
   for (const width of [320, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    await expect(page.getByRole('heading', { name: 'Knowledge, within reach.', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Documentation', exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: `evidence/phase-01/foundation-${width}.png`, fullPage: true });
   }

@@ -9,3 +9,7 @@ Semantic variables live in `src/app/globals.css`: background/sidebar/surface, fo
 Inter Variable and JetBrains Mono Variable are bundled from Fontsource 5.3.0 (`wght.css`) and served locally, including font licenses. Theme preference is the non-sensitive `docshub-theme` key, with System as default and CSS-driven icons to avoid client/server label mismatch. next-themes initializes the root class before hydration; root-only hydration suppression covers this expected attribute difference.
 
 Radix provides dialog/drawer focus handling and theme-menu keyboard controls. Shared primitives, callouts (including error/forbidden presentation), badges/HTTP labels, table/code scroll containers, empty state, and reduced-motion skeletons are available. They do not implement an editor, renderer, permission service, or API-reference feature. Portal/Studio/Admin shells have no business data. The display of a navigation item is not an authorization grant.
+
+## Owner background refinement, 2026-11-28
+
+The owner requested a slightly darker canvas so components do not blend into it. The current light background token is #EEF2F6 with white component surfaces; dark background is #0B1120 with #1E293B surfaces. Login shares the background token. Light subtle text is #5B6B80 so small text retains normal-text contrast on the new canvas (4.837:1); links retain #2563EB (4.594:1 on the canvas). This owner-requested refinement supersedes the original canvas values above without changing layout or component behavior. DESIGN.md records the same direction.

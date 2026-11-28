@@ -13,3 +13,9 @@ No future-phase editor, storage SDK, UI component library, integration, or worke
 ## Phase 01 additions
 
 Approved UI pins: @radix-ui/react-dialog 1.3.1, @radix-ui/react-dropdown-menu 2.2.1, @radix-ui/react-slot 1.5.0, class-variance-authority 0.7.1, clsx 2.1.1, tailwind-merge 3.7.1, lucide-react 1.81.0, next-themes 0.4.6, @fontsource-variable/inter and @fontsource-variable/jetbrains-mono 5.3.0. Dev-only accessibility tooling: @axe-core/playwright 4.14.1. React/Next/Node pins are unchanged. components.json selects JavaScript/RSC and shadcn-style Radix primitives; no TS generator output is used. Font licenses add OFL-1.1; axe remains MPL-2.0 tooling. Audit, tree, runtime/UI tests, and limitations are recorded in the Phase 01 report.
+
+## Phase 03 UI follow-up, 2026-11-28
+
+Owner requested a favicon, replacement of browser-looking controls with shadcn/Radix, Browse spacing and antislop-ai installation. Added pinned @radix-ui/react-select 2.4.1 and @radix-ui/react-checkbox 1.4.1; their published peer ranges include React 19. Shared JS components retain semantic design tokens, Radix form integration, keyboard interaction and focus behavior. Text inputs and textareas remain shared styled native elements, consistent with shadcn composition.
+
+antislop-ai 3.2.33 was installed through the official interactive CLI for this project into .codex/skills with the core and five specialist skills. It is agent guidance, not an application runtime dependency or an external AI integration. Root AGENTS.md routes to these local files and to existing project constraints; DESIGN.md records the approved direction. Owner selected an audit of prior UI plus during mode for subsequent work in this conversation. No global mode preference was saved. Audit findings and the scoped delivery gate are kept under anti-slop/.
