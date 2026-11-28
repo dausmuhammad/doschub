@@ -1,0 +1,3 @@
+# Api Reference Design
+
+Three columns: endpoint navigation, description/parameters/responses, dark code panel. HTTP method label, endpoint path, environment selector (configured base URLs only), auth explanation, nested schema tree, required/type/default/enum, response status selector, examples cURL/JavaScript/Java/Python, copy. No Try It. Builder tabs General, Request, Responses, Examples, Preview; validate structured schema and preserve manual notes. API version label from collection; revision history separate. Mobile code panel below article. Example values synthetic and tokens placeholders.

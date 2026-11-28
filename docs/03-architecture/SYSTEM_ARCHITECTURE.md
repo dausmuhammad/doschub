@@ -1,0 +1,3 @@
+# System Architecture
+
+Browser → Next.js App Router (Portal/Studio/Admin) → server-only application services → domain rules → repositories → PostgreSQL. Private object storage holds assets; same-image worker claims durable jobs. Route handlers and server components call same services, never duplicate authorization. Domain modules: identity, workspace, content, revision, publishing, navigation, search, governance, media, integration, audit, notification. Dependencies flow toward domain; cross-module calls through service contracts. PostgreSQL transaction uses one checked-out connection throughout. No network calls inside publication transaction. Reader loads published pointer and ACL consistently; no shared cache for private data.

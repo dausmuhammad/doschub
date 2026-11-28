@@ -1,0 +1,55 @@
+import { beforeAll,afterAll,expect,it } from 'vitest';
+import { randomUUID } from 'node:crypto';
+import { workspaceFixture } from '../helpers/workspace-fixtures.js';
+import { csrfToken,sessionCookie } from '../../src/lib/security/tokens.js';
+import { GET as list,POST as create } from '../../src/app/api/v1/workspaces/route.js';
+import { GET as get,PATCH as update } from '../../src/app/api/v1/workspaces/[id]/route.js';
+import { GET as members,POST as add } from '../../src/app/api/v1/workspaces/[id]/members/route.js';
+import { PATCH as editMember,DELETE as remove } from '../../src/app/api/v1/workspaces/[id]/members/[userId]/route.js';
+import { GET as roles } from '../../src/app/api/v1/workspaces/[id]/roles/route.js';
+import { GET as collections,POST as createCollection } from '../../src/app/api/v1/workspaces/[id]/collections/route.js';
+import { GET as collection,PATCH as editCollection } from '../../src/app/api/v1/collections/[id]/route.js';
+import { GET as grants,PUT as setGrants } from '../../src/app/api/v1/collections/[id]/grants/route.js';
+let f;
+beforeAll(async()=>{f=await workspaceFixture();globalThis.docshubPool=f.runtime;});
+afterAll(async()=>{delete globalThis.docshubPool;await f?.close();});
+function call(handler,method,body,actor=f.admin,params={id:f.workspace.id},query='',headers={}) {
+  return handler(new Request(`${process.env.APP_ORIGIN}/api/v1/workspaces${query}`,{method,headers:{Origin:process.env.APP_ORIGIN,'Content-Type':'application/json',...(actor ? {Cookie:sessionCookie(actor.token),'X-CSRF-Token':csrfToken(actor.context)} : {}),...headers},...(body===undefined ? {} : {body:JSON.stringify(body)})}),{params:Promise.resolve(params)});
+}
+it('requires authentication, origin and CSRF, strict UUIDs and schemas, and returns private bounded lists',async()=>{
+  expect((await call(list,'GET',undefined,null)).status).toBe(401);
+  expect((await call(create,'POST',{name:'Spoof',slug:'spoof'},f.admin,{},'',{'X-CSRF-Token':'bad'})).status).toBe(403);
+  expect((await call(create,'POST',{name:'Spoof',slug:'spoof'},f.admin,{},'',{Origin:'https://attacker.invalid'})).status).toBe(403);
+  expect((await call(create,'POST',{name:'Spoof',slug:'spoof',role:'admin'})).status).toBe(400);
+  expect((await call(get,'GET',undefined,f.admin,{id:'invalid'})).status).toBe(400);
+  expect((await call(list,'GET',undefined,f.admin,{},'?limit=101')).status).toBe(400);
+  const response=await call(list,'GET');
+  expect(response.headers.get('cache-control')).toBe('private, no-store');expect(response.headers.get('vary')).toBe('Cookie');
+  expect((await response.json()).data).toHaveLength(1);
+  expect((await call(list,'GET',undefined,f.other)).status).toBe(200);
+  expect((await (await call(list,'GET',undefined,f.other)).json()).data).toHaveLength(0);
+  const hidden=await call(get,'GET',undefined,f.other);
+  expect(hidden.status).toBe(404);expect((await hidden.json()).error.request_id).toBe(hidden.headers.get('x-request-id'));
+});
+it('executes workspace, membership, collection and grant endpoints without leaking restricted metadata',async()=>{
+  const created=await call(create,'POST',{name:'HTTP team',slug:'http-team'});expect(created.status).toBe(201);
+  expect((await call(create,'POST',{name:'Duplicate',slug:'http-team'})).status).toBe(409);
+  const conflict=await (await call(create,'POST',{name:'Duplicate',slug:'http-team'})).json();expect(conflict.error.code).toBe('RESOURCE_CONFLICT');
+  expect((await call(update,'PATCH',{action:'update',name:'HTTP rename',slug:'synthetic'})).status).toBe(200);
+  expect((await call(members,'GET')).status).toBe(200);
+  expect((await call(roles,'GET')).status).toBe(200);
+  expect((await call(add,'POST',{email:f.other.email,role_ids:[f.role('author')]})).status).toBe(201);
+  expect((await call(editMember,'PATCH',{active:true,role_ids:[f.role('viewer')]},f.admin,{id:f.workspace.id,userId:f.other.id})).status).toBe(200);
+  const createdCollection=await call(createCollection,'POST',{name:'Secret HTTP collection',slug:'secret-http',owner_id:f.member.id,visibility:'restricted'});
+  expect(createdCollection.status).toBe(201);const c=(await createdCollection.json()).data;
+  expect((await call(collection,'GET',undefined,f.admin,{id:c.id})).status).toBe(404);
+  expect((await call(editCollection,'PATCH',{action:'update',name:c.name,slug:c.slug,owner_id:c.owner_id,visibility:'restricted',api_version:'v2'},f.admin,{id:c.id})).status).toBe(200);
+  expect((await call(setGrants,'PUT',{user_ids:[f.other.id]},f.admin,{id:c.id})).status).toBe(200);
+  expect((await call(grants,'GET',undefined,f.admin,{id:c.id})).status).toBe(200);
+  expect((await call(collection,'GET',undefined,f.other,{id:c.id})).status).toBe(200);
+  const visible=await (await call(collections,'GET',undefined,f.member)).json();expect(JSON.stringify(visible)).not.toContain('Secret HTTP collection');
+  expect((await call(remove,'DELETE',{},f.admin,{id:f.workspace.id,userId:f.other.id})).status).toBe(204);
+  expect((await call(collection,'GET',undefined,f.other,{id:c.id})).status).toBe(404);
+  expect((await call(setGrants,'PUT',{user_ids:[randomUUID()]},f.admin,{id:c.id})).status).toBe(422);
+  expect((await call(editCollection,'PATCH',{action:'deactivate'},f.admin,{id:c.id})).status).toBe(200);
+});

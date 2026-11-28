@@ -1,0 +1,3 @@
+# Testing Strategy
+
+Risk-based pyramid guideline 60% unit, 30% integration, 10% E2E (not quotas). Vitest domain rules and validators; real PostgreSQL integration for constraints, transactions, migrations, ACL and search; Playwright browser journeys. Fixtures synthetic, deterministic, isolated per run. Test happy and negative paths. Critical journey admin → author → reviewer → publisher → viewer → update/restore/export. Fault injection at index/audit/outbox writes proves rollback. CI runs lint/build/unit/integration/E2E; security and performance before release. Record command, environment, expected/actual, evidence and failures. No skipped critical tests accepted.

@@ -1,0 +1,3 @@
+# Editor Design
+
+CodeMirror 6 Markdown source, split preview, preview-only, collapsible properties. Toolbar headings/bold/italic/list/table/code/Mermaid/image. Autosave debounce, Saving/Saved/Offline/Failed/Conflict indicators; preserve unsaved local buffer in memory on failure, avoid persistent sensitive browser storage by default. Ctrl/Cmd+S saves; Ctrl/Cmd+Enter opens submit confirmation. Conflict compares server and local text; explicit merge and retry, never silent overwrite. Properties owner/type/slug/visibility/policy/review interval. Checkpoint, diff, restore, submit and publish only by permission. Preview uses same renderer as portal.

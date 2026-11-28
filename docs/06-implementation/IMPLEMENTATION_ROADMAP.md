@@ -1,0 +1,19 @@
+# Implementation Roadmap
+
+| Phase | Objective                    | Deliverable                                                                                                                             | Exit gate                                                          |
+|-------|------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------|
+| 00    | Project foundation           | Inspect repo; select compatible pinned versions; establish JS/JSX App Router, pg connection, migration ledger, Compose and test harness | Application starts; DB connection and fresh migration test pass    |
+| 01    | Design system and shell      | Shared tokens, components, three layouts, themes, responsive states                                                                     | Layouts render at 320/768/1440; keyboard and theme checks          |
+| 02    | Identity and access          | Accounts, sessions, reset, roles, ACL service, audit foundation                                                                         | Login/logout/revoke and isolation tests pass                       |
+| 03    | Workspace and collection     | Workspace/collection CRUD, membership, ownership, visibility, admin management                                                          | Unique slugs, last owner protection and ACL tested                 |
+| 04    | Content engine               | Document/draft CRUD, Markdown editor, autosave, private media, safe preview                                                             | Create/save/preview and stale save tests pass                      |
+| 05    | Revision and publishing      | Snapshots, review assignment/comments/decisions, policies, publish/archive/restore, atomic FTS/audit/outbox foundation                  | AC-003/004/009 and publication races pass                          |
+| 06    | Portal and navigation        | Published reader, homepages, navigation drafts/snapshots, TOC and history                                                               | AC-007/012 and restricted reader tests pass                        |
+| 07    | API reference                | Structured schema builder, renderer, code examples, version labels                                                                      | Nested schema and response examples render; same revision pipeline |
+| 08    | Search engine                | FTS/trigram query, filters, pagination, search dialog, rebuild validation                                                               | AC-006 and archive/search consistency pass                         |
+| 09    | Governance and collaboration | Freshness, verification, bookmarks, notification worker, audit UI, review UX completion                                                 | AC-010, retry/dedupe and recipient ACL pass                        |
+| 10    | Integration and portability  | Local Markdown/OpenAPI/ZIP preview and import, export, AI context, Jira links                                                           | AC-008/011, malicious files and duplicate imports pass             |
+| 11    | Testing and hardening        | Full regression, SEC/CON matrix, performance, accessibility, dependency/container scans                                                 | All release blockers resolved; evidence recorded                   |
+| 12    | Release and deployment       | Production image, TLS/config, migrations, backup/restore, runbook and release checklist                                                 | Clean deployment and AC-014 restore drill pass                     |
+
+All phases are MVP implementation, not product version 1.1/2.0. Security and tests begin with each module. Approval after every phase.

@@ -1,0 +1,3 @@
+# Studio Layout
+
+Sidebar Overview, Documents, API Reference, Navigation, Review Queue, Media, Templates, Members, Settings. Dashboard shows counts and action-required items scoped to user. Documents table filters collection/type/publication/review/freshness; distinguish active published state from working revision. Actions edit, preview, history, transfer, archive, export. Navigation builder supports nested sections/folders/pages/external links, reorder, hide, preview, publish with version conflict. Review detail shows immutable diff, comments, blocking resolution, decision and explicit publish. Import preview shows per-item warnings and target mapping. All states loading/empty/error/forbidden/conflict.

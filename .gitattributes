@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Applied migrations are byte-checksummed; preserve their exact bytes on every OS.
+migrations/*.sql -text
+*.png binary

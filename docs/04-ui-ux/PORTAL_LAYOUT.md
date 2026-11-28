@@ -1,0 +1,3 @@
+# Portal Layout
+
+Header 64px sticky: logo, workspace switcher, search, theme, profile. Home hero search, workspace cards, recent views/updates, bookmarks, quick links, assigned tasks. Workspace homepage collection cards and configurable introduction/links. Collection reader: left 260–280px navigation, center 720–860px readable width, right 200–240px TOC; breadcrumb, owner/revision/freshness, copy anchors, code copy, previous/next, edit link if allowed. Search Ctrl/Cmd+K with type/workspace filters and authorized snippets. No draft leakage. Archived content not active; history permission explicit.

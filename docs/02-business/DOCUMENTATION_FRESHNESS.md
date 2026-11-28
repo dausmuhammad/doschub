@@ -1,0 +1,3 @@
+# Documentation Freshness
+
+Default verification interval 90 days (configurable positive integer). Status UNVERIFIED when active revision has no verification; FRESH until due date; OVERDUE at due date; archived excluded. Store verified_at, verifier, revision_id and next_due_at in UTC. Only authorized owner/verifier can attest active revision. New publication starts unverified. Scheduled job creates deduplicated reminder; status can be calculated at read time. No automatic archive or publication. Owner deactivation requires reassignment or collection-owner fallback; no silent loss of accountability.
